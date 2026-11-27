@@ -1,0 +1,17 @@
+﻿# Python / Virtualenv
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Packaged binaries & build outputs (exceed GitHub 100MB limit; rebuilt via build.py)
+bin/
+build/
+dist/
+*.spec
+assets/app.ico
+
+# OS / Editor
+.DS_Store
+Thumbs.db

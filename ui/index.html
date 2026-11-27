@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YouTube 轉 MP3 小幫手</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🎵</div>
+        <div>
+          <h1 class="brand-title">YouTube 轉 MP3 小幫手</h1>
+          <p class="brand-subtitle">無廣告、免網站排隊，貼上網址就能把音樂存進電腦</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span id="engine-badge" class="engine-badge hidden" title="背景自動維持最新版本相容性">
+          <span class="dot"></span>
+          <span id="engine-badge-text">正在更新元件…</span>
+        </span>
+        <button id="theme-toggle" class="theme-btn" type="button" title="切換淺色／深色模式">
+          <span id="theme-icon">🌙</span>
+          <span id="theme-label">深色模式</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="converter-card">
+      <section class="section">
+        <label for="url-input" class="field-label">1. 貼上 YouTube 影片網址</label>
+        <div class="url-row">
+          <div class="input-wrap">
+            <input
+              id="url-input"
+              type="text"
+              class="url-input"
+              placeholder="請在這裡貼上網址（例如 https://www.youtube.com/watch?v=...）"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button id="clear-btn" class="clear-btn hidden" type="button" title="清除網址">✕</button>
+          </div>
+          <button id="paste-btn" class="paste-btn" type="button">
+            <span>📋</span>
+            <span>一鍵貼上</span>
+          </button>
+        </div>
+        <p class="helper-text">💡 貼上後會自動顯示影片封面與名稱；若是合輯或播放清單連結，也只會下載您選的那一首。</p>
+      </section>
+
+      <section id="preview-loading" class="preview-loading hidden">
+        <div class="spinner"></div>
+        <span>正在讀取影片資訊，請稍候…</span>
+      </section>
+
+      <section id="preview-card" class="preview-card hidden">
+        <div class="thumb-box">
+          <img id="preview-thumb" src="" alt="影片封面" />
+          <span id="preview-duration" class="duration-pill">0:00</span>
+        </div>
+        <div class="preview-meta">
+          <div id="preview-title" class="preview-title"></div>
+          <div id="preview-channel" class="preview-channel"></div>
+          <div class="filename-row">
+            <label for="filename-input" class="mini-label">存檔名稱：</label>
+            <div class="filename-wrap">
+              <input id="filename-input" type="text" class="filename-input" />
+              <span class="ext-tag">.mp3</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="settings-grid">
+        <div class="setting-box">
+          <label for="quality-select" class="setting-label">🎧 音質設定</label>
+          <select id="quality-select" class="setting-select">
+            <option value="high">高音質 320 kbps（推薦，聲音最清晰）</option>
+            <option value="medium">中音質 192 kbps（標準均衡）</option>
+            <option value="low">低音質 128 kbps（檔案最小、省空間）</option>
+          </select>
+        </div>
+
+        <div class="setting-box">
+          <span class="setting-label">📁 儲存位置</span>
+          <button id="folder-btn" class="folder-picker-btn" type="button" title="點擊更改存檔資料夾">
+            <span id="folder-display" class="folder-path">下載 (Downloads)</span>
+            <span class="folder-change-pill">更改</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="action-section">
+        <button id="convert-btn" class="convert-btn" type="button">
+          <span>🎵</span>
+          <span>開始轉成 MP3</span>
+        </button>
+      </section>
+
+      <section id="progress-box" class="status-card progress-card hidden">
+        <div class="progress-header">
+          <span id="progress-status" class="progress-status">準備中…</span>
+          <span id="progress-percent" class="progress-percent">0%</span>
+        </div>
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill" style="width: 0%;"></div>
+        </div>
+        <div class="progress-footer">
+          <span class="progress-note">轉換過程中請保持網路連線，完成後會自動存好檔案。</span>
+          <button id="cancel-btn" class="text-danger-btn" type="button">取消轉換</button>
+        </div>
+      </section>
+
+      <section id="success-box" class="status-card success-card hidden">
+        <div class="status-icon">✅</div>
+        <div class="status-body">
+          <div class="status-title">轉檔完成！MP3 已經存好了</div>
+          <div id="success-filename" class="status-detail"></div>
+          <div class="success-actions">
+            <button id="open-folder-btn" class="secondary-btn primary-tint" type="button">
+              📂 打開資料夾找到檔案
+            </button>
+            <button id="reset-btn" class="secondary-btn" type="button">
+              🔄 再轉下一首
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="error-box" class="status-card error-card hidden">
+        <div class="status-icon">⚠️</div>
+        <div class="status-body">
+          <div class="status-title">暫時無法完成這次操作</div>
+          <div id="error-message" class="status-detail"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer-note">
+      <span>v1.3 • 支援自動維護更新，確保長期穩定使用</span>
+      <span>•</span>
+      <button id="manual-update-btn" class="link-btn" type="button">立即檢查元件更新</button>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
